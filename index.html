@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Café Aroma - Cafés especiais</title>
+    <link rel="icon" href="assets/img/icone.png">
+    <link rel="apple-touch-icon" href="assets/img/icone.png">
+    <meta name="description" content="Cafés selecionados e receitas artesanais. Veja nosso cardápio.">
+
+    <meta property="og:title" content="Café Aroma">
+    <meta property="og:description" content="Veja nosso cardápio digital.">
+    <meta property="og:image" content="assets/img/logo.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@500;600&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="assets/css/estilo.css">
+</head>
+
+<body>
+
+    <div id="tela-inicio" class="tela ativa">
+
+        <header class="topo">
+            <div class="marca">
+                <img id="logo" class="marca-logo" alt="">
+                <span id="nome-loja" class="marca-nome"></span>
+            </div>
+            <button class="btn btn-ver-cardapio">Ver cardápio</button>
+        </header>
+
+        <section class="hero" id="hero">
+            <div class="hero-conteudo">
+                <p class="hero-chamada" id="hero-chamada"></p>
+                <h1 class="hero-titulo" id="hero-titulo"></h1>
+                <p class="hero-texto" id="hero-texto"></p>
+                <button class="btn btn-destaque btn-ver-cardapio">Ver cardápio</button>
+            </div>
+        </section>
+
+        <section class="secao destaques">
+            <p class="sobretitulo">Os favoritos da casa</p>
+            <h2 class="secao-titulo">Destaques</h2>
+            <div class="destaques-lista" id="destaques-lista"></div>
+        </section>
+
+        <section class="secao sobre">
+            <img class="sobre-imagem" id="sobre-imagem" alt="">
+            <div class="sobre-conteudo">
+                <p class="sobretitulo">Nossa história</p>
+                <h2 class="secao-titulo" id="sobre-titulo"></h2>
+                <p id="sobre-texto"></p>
+                <p class="sobre-desde">Desde <strong id="sobre-desde"></strong></p>
+                <ul class="diferenciais" id="diferenciais"></ul>
+            </div>
+        </section>
+
+        <section class="secao visite">
+            <p class="sobretitulo">Venha nos visitar</p>
+            <h2 class="secao-titulo">Onde estamos</h2>
+            <div class="visite-grade">
+                <iframe class="mapa" id="mapa" title="Mapa de localização" loading="lazy"></iframe>
+                <div class="visite-info">
+                    <h3>Endereço</h3>
+                    <p id="endereco"></p>
+                    <h3>Horários</h3>
+                    <ul class="horarios" id="horarios"></ul>
+                    <h3>Contato</h3>
+                    <p id="telefone"></p>
+                    <a class="btn btn-whatsapp" id="link-whatsapp" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+                </div>
+            </div>
+        </section>
+
+        <footer class="rodape">
+            <div class="redes" id="redes"></div>
+            <p id="copyright"></p>
+        </footer>
+    </div>
+
+    <!-- ========== TELA 2: CARDÁPIO ========== -->
+    <div id="tela-cardapio" class="tela">
+
+        <header class="topo topo-cardapio">
+            <button class="btn-voltar" id="btn-voltar">← Voltar</button>
+            <span class="marca-nome" id="nome-loja-cardapio"></span>
+        </header>
+
+        <main class="secao cardapio">
+            <h2 class="secao-titulo">Nosso cardápio</h2>
+            <nav class="filtros" id="filtros"></nav>
+            <div class="produtos-lista" id="produtos-lista"></div>
+        </main>
+    </div>
+
+    <!-- A ordem importa: primeiro a config, depois o app -->
+    <script src="config/cliente.js"></script>
+    <script src="assets/js/app.js"></script>
+</body>
+
+</html>

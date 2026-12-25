@@ -1,0 +1,90 @@
+{
+  "categorias": [
+    { "id": "cafes", "nome": "Cafés" },
+    { "id": "doces", "nome": "Doces" },
+    { "id": "salgados", "nome": "Salgados" },
+    { "id": "bebidas", "nome": "Bebidas" }
+  ],
+  "produtos": [
+    {
+      "id": "espresso",
+      "categoria": "cafes",
+      "nome": "Espresso",
+      "descricao": "Intenso e encorpado, com crema aveludada.",
+      "preco": 8.0,
+      "foto": "assets/img/produtos/espresso.webp",
+      "tag": "Clássico",
+      "disponivel": true
+    },
+    {
+      "id": "cappuccino",
+      "categoria": "cafes",
+      "nome": "Cappuccino",
+      "descricao": "Espresso, leite vaporizado e um toque de cacau.",
+      "variacoes": [
+        { "nome": "P", "preco": 12.0 },
+        { "nome": "M", "preco": 14.0 },
+        { "nome": "G", "preco": 16.0 }
+      ],
+      "foto": "assets/img/produtos/cappuccino.webp",
+      "tag": "Mais pedido",
+      "disponivel": true
+    },
+    {
+      "id": "mocaccino",
+      "categoria": "cafes",
+      "nome": "Mocaccino",
+      "descricao": "Café, chocolate e leite cremoso.",
+      "preco": 15.0,
+      "foto": "assets/img/produtos/mocaccino.webp",
+      "disponivel": true
+    },
+    {
+      "id": "bolo-cenoura",
+      "categoria": "doces",
+      "nome": "Bolo de cenoura",
+      "descricao": "Fatia fofinha com cobertura de chocolate.",
+      "preco": 12.0,
+      "foto": "assets/img/produtos/bolo-cenoura.webp",
+      "tag": "Feito aqui",
+      "disponivel": true
+    },
+    {
+      "id": "brigadeiro",
+      "categoria": "doces",
+      "nome": "Brigadeiro",
+      "descricao": "Chocolate cremoso com granulado.",
+      "preco": 4.5,
+      "foto": "assets/img/produtos/brigadeiro.webp",
+      "disponivel": true
+    },
+    {
+      "id": "pao-de-queijo",
+      "categoria": "salgados",
+      "nome": "Pão de queijo",
+      "descricao": "Porção com 4 unidades, saindo do forno.",
+      "preco": 10.0,
+      "foto": "assets/img/produtos/pao-de-queijo.webp",
+      "tag": "Novo",
+      "disponivel": true
+    },
+    {
+      "id": "suco-laranja",
+      "categoria": "bebidas",
+      "nome": "Suco de laranja",
+      "descricao": "Natural, espremido na hora.",
+      "preco": 11.0,
+      "foto": "assets/img/produtos/suco-laranja.webp",
+      "disponivel": false
+    },
+    {
+      "id": "agua-com-gas",
+      "categoria": "bebidas",
+      "nome": "Água com gás",
+      "descricao": "Garrafa de 500 ml, servida com limão.",
+      "preco": 6.0,
+      "foto": "assets/img/produtos/agua-com-gas.webp",
+      "disponivel": false
+    }
+  ]
+}

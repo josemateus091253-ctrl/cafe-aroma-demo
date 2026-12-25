@@ -1,0 +1,572 @@
+/* variaveis */
+
+:root {
+    --cor-principal: #4B2E22;
+    --cor-fundo: #FAF7F2;
+    --cor-destaque: #B8895B;
+    --cor-escura: #2D1B15;
+    --cor-creme: #F5EBDD;
+    --cor-texto-suave: #806D64;
+    --fonte-titulo: "Playfair Display", serif;
+    --fonte-texto: "DM Sans", sans-serif;
+    --raio: 20px;
+    --largura-max: 1200px;
+}
+
+/* base */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+
+}
+
+body {
+    font-family: var(--fonte-texto);
+    background: var(--cor-fundo);
+    color: var(--cor-principal);
+    line-height: 1.6;
+
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.tela {
+    display: none;
+}
+
+.tela.ativa {
+    display: block;
+    animation: entrar 0.45s ease both;
+}
+
+.tela.saindo {
+    display: block;
+    animation: sair 0.3s ease both;
+}
+
+@keyframes entrar {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes sair {
+    from {
+        opacity: 1;
+        transform: none;
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(-16px);
+    }
+}
+
+/* ===== 4. CABEÇALHO ===== */
+.topo {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 20px;
+    background: var(--cor-fundo);
+    border-bottom: 1px solid rgba(75, 46, 34, 0.1);
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.marca-logo {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.marca-nome {
+    font-family: var(--fonte-titulo);
+    font-size: 1.35rem;
+    font-weight: 600;
+}
+
+/* ===== 5. BOTÕES ===== */
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 999px;
+    background: var(--cor-principal);
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 700;
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+.btn:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+.btn-destaque {
+    background: var(--cor-creme);
+    color: var(--cor-principal);
+    padding: 16px 32px;
+}
+
+.btn-whatsapp {
+    background: #25D366;
+    margin-top: 16px;
+}
+
+.btn-voltar {
+    font-weight: 700;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(75, 46, 34, 0.2);
+}
+
+/* ===== 6. ACESSIBILIDADE ===== */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ===== 7. SEÇÕES (padrão) ===== */
+.secao {
+    max-width: var(--largura-max);
+    margin: 0 auto;
+    padding: 64px 20px;
+}
+
+.sobretitulo {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cor-destaque);
+}
+
+.secao-titulo {
+    font-family: var(--fonte-titulo);
+    font-weight: 500;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    line-height: 1.1;
+    margin: 8px 0 32px;
+}
+
+/* ===== 8. HERO (topo com foto) ===== */
+.hero {
+    position: relative;
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    padding: 80px 20px;
+    background-size: cover;
+    background-position: 62% center;
+    color: #fff;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg,
+            rgba(36, 20, 14, 0.85) 0%,
+            rgba(36, 20, 14, 0.55) 50%,
+            rgba(36, 20, 14, 0.15) 100%);
+}
+
+.hero-conteudo {
+    position: relative;
+    width: 100%;
+    max-width: var(--largura-max);
+    margin: 0 auto;
+}
+
+.hero-chamada {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: #E6C29E;
+    margin-bottom: 20px;
+}
+
+.hero-titulo {
+    max-width: 620px;
+    font-family: var(--fonte-titulo);
+    font-weight: 500;
+    font-size: clamp(2.6rem, 8vw, 5rem);
+    line-height: 1;
+}
+
+.hero-texto {
+    max-width: 620px;
+    margin: 24px 0 36px;
+    font-size: 1.05rem;
+    opacity: 0.85;
+}
+
+/* ===== 9. DESTAQUES ===== */
+.destaques-lista {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.destaque-card {
+    background: #fff;
+    border-radius: var(--raio);
+    overflow: hidden;
+    box-shadow: 0 12px 35px rgba(75, 46, 34, 0.07);
+}
+
+.destaque-card img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.destaque-card h3 {
+    font-family: var(--fonte-titulo);
+    font-size: 1.2rem;
+    padding: 16px 18px 4px;
+}
+
+.destaque-card span {
+    display: block;
+    padding: 0 18px 18px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cor-destaque);
+}
+
+/* ===== 10. SOBRE ===== */
+.sobre {
+    display: grid;
+    gap: 32px;
+    align-items: center;
+}
+
+.sobre-imagem {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--raio);
+}
+
+.sobre-conteudo p {
+    color: var(--cor-texto-suave);
+}
+
+.sobre-desde {
+    margin-top: 16px;
+}
+
+.sobre-desde strong {
+    font-family: var(--fonte-titulo);
+    font-size: 1.6rem;
+    color: var(--cor-principal);
+}
+
+.diferenciais {
+    display: grid;
+    gap: 16px;
+    margin-top: 28px;
+    padding-top: 28px;
+    border-top: 1px solid rgba(75, 46, 34, 0.12);
+}
+
+.diferenciais strong {
+    display: block;
+    font-family: var(--fonte-titulo);
+    font-size: 1.1rem;
+}
+
+.diferenciais span {
+    font-size: 0.9rem;
+    color: var(--cor-texto-suave);
+}
+
+/* ===== 11. VISITE-NOS ===== */
+.visite-grade {
+    display: grid;
+    gap: 32px;
+}
+
+.mapa {
+    width: 100%;
+    height: 320px;
+    border: 0;
+    border-radius: var(--raio);
+}
+
+.visite-info h3 {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cor-destaque);
+    margin: 20px 0 6px;
+}
+
+.visite-info h3:first-child {
+    margin-top: 0;
+}
+
+.horarios li {
+    display: flex;
+    justify-content: space-between;
+    max-width: 280px;
+}
+
+/* ===== 12. RODAPÉ ===== */
+.rodape {
+    background: var(--cor-escura);
+    color: rgba(255, 255, 255, 0.7);
+    text-align: center;
+    padding: 40px 20px;
+    font-size: 0.85rem;
+}
+
+.redes {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.redes a {
+    padding: 8px 18px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 999px;
+    color: #fff;
+}
+
+/* ===== 13. TELAS MAIORES (tablet e computador) ===== */
+@media (min-width: 768px) {
+    .topo {
+        padding: 16px 32px;
+    }
+
+    .sobre {
+        grid-template-columns: 1fr 1fr;
+        gap: 56px;
+    }
+
+    .visite-grade {
+        grid-template-columns: 1.4fr 1fr;
+    }
+
+    .mapa {
+        height: 100%;
+        min-height: 360px;
+    }
+}
+
+/* ===== 14. CARDÁPIO ===== */
+.topo-cardapio .marca-nome {
+    font-size: 1.15rem;
+}
+
+.cardapio {
+    padding-top: 32px;
+}
+
+/* --- Filtros de categoria --- */
+.filtros {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    margin-bottom: 28px;
+    scrollbar-width: none;
+}
+
+.filtros::-webkit-scrollbar {
+    display: none;
+}
+
+.filtro {
+    flex-shrink: 0;
+    padding: 10px 20px;
+    border-radius: 999px;
+    border: 1px solid rgba(75, 46, 34, 0.15);
+    background: #fff;
+    font-size: 0.9rem;
+    font-weight: 700;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.filtro:hover {
+    border-color: var(--cor-destaque);
+}
+
+.filtro.ativo {
+    background: var(--cor-principal);
+    border-color: var(--cor-principal);
+    color: #fff;
+}
+
+/* --- Lista e cartões de produto --- */
+.produtos-lista {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.produto-card {
+    background: #fff;
+    border-radius: var(--raio);
+    overflow: hidden;
+    border: 1px solid rgba(75, 46, 34, 0.08);
+    box-shadow: 0 12px 35px rgba(75, 46, 34, 0.07);
+    transition: transform 0.24s, box-shadow 0.24s;
+}
+
+.produto-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 45px rgba(75, 46, 34, 0.12);
+}
+
+.produto-foto {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background: var(--cor-creme);
+}
+
+.produto-foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.produto-tag {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--cor-creme);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.produto-info {
+    padding: 18px 20px 22px;
+}
+
+.produto-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.produto-nome {
+    font-family: var(--fonte-titulo);
+    font-size: 1.3rem;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.produto-preco {
+    flex-shrink: 0;
+    font-weight: 700;
+    color: var(--cor-destaque);
+}
+
+.produto-descricao {
+    margin-top: 8px;
+    font-size: 0.9rem;
+    color: var(--cor-texto-suave);
+}
+
+/* --- Variações (P / M / G) --- */
+.produto-variacoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.produto-variacoes li {
+    display: flex;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--cor-fundo);
+    font-size: 0.85rem;
+}
+
+.produto-variacoes strong {
+    color: var(--cor-destaque);
+}
+
+/* --- Produto esgotado --- */
+.produto-card.esgotado img {
+    filter: grayscale(1);
+    opacity: 0.6;
+}
+
+.produto-card.esgotado:hover {
+    transform: none;
+}
+
+.produto-esgotado {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: var(--cor-escura);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
